@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chimik Solutions | Biometric & CCTV Security</title>
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-light: #0055aa;
+      --accent: #ff6b35;
+      --text: #333;
+      --light: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--light);
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 6rem 1rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    section {
+      padding: 4rem 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    .service {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    h3 {
+      margin-bottom: 0.5rem;
+      color: #002147;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+
+    input, select, textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div><strong>Chimik Solutions</strong></div>
+      <div>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#book">Book Appointment</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>Chimik Solutions</h1>
+    <p>Professional CCTV, Access Control, Alarm Systems & 24‑Hour Monitoring for homes, offices, and compounds.</p>
+    <a href="#book" class="btn">Book an Installation</a>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+      <div class="service">
+        <h3>CCTV Installation</h3>
+        <p>High‑definition CCTV systems tailored to your property, with options for remote viewing via mobile or computer.</p>
+      </div>
+      <div class="service">
+        <h3>Access Control</h3>
+        <p>Biometric fingerprint and key‑card systems to control who enters your home, office, or compound gates.</p>
+      </div>
+      <div class="service">
+        <h3>Alarm Systems</h3>
+        <p>Alarm systems with motion sensors and instant alerts to protect your premises against intrusions.</p>
+      </div>
+      <div class="service">
+        <h3>24‑Hour Monitoring</h3>
+        <p>Reliable monitoring and quick response so your property is always under watch, day and night.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book an Appointment</h2>
+    <p>Fill in the form below and we’ll contact you to schedule a site survey or installation.</p>
+
+    <form action="#" method="post">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Phone / WhatsApp</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="email">Email (optional)</label>
+      <input type="email" id="email" name="email">
+
+      <label for="service">Service Interested In</label>
+      <select id="service" name="service" required>
+        <option value="">Choose a service</option>
+        <option value="cctv">CCTV Installation</option>
+        <option value="access">Access Control</option>
+        <option value="alarm">Alarm System</option>
+        <option value="monitoring">24‑Hour Monitoring</option>
+      </select>
+
+      <label for="date">Preferred Date</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="time">Preferred Time</label>
+      <input type="time" id="time" name="time" required>
+
+      <label for="message">Additional Details</label>
+      <textarea id="message" name="message" placeholder="Tell us about your property size and needs"></textarea>
+
+      <button type="submit" class="btn">Send Booking Request</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact & Sell Online</h2>
+    <p>Although orders are handled via call or WhatsApp, we’re ready to serve you online or at your site.</p>
+
+    <ul style="text-align: left; max-width: 500px; margin: 1rem auto; list-style: none;">
+      <li><strong>Phone:</strong> [0715250215,0772738970]</li>
+      <li><strong>WhatsApp:</strong> <a href="https://wa.me/263XXXXXXXX" style="color:var(--accent);">Click to chat</a></li>
+      <li><strong>Email:</strong> [chimiksolutions@gmail.com]</li>
+      <li><strong>Location:</strong> [54 Drummond Chaplin road ,Milton Park,Harare]</li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2026 Chimik Solutions. All rights reserved.
+  </footer>
+
+</body>
+</html>

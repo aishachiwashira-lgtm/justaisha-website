@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chimik Solutions | CCTV, Access Control & Alarms</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111a2e;
+      --card-2: #16213a;
+      --text: #e8eefc;
+      --muted: #aab6d3;
+      --accent: #ff7a18;
+      --accent-2: #2dd4bf;
+      --line: rgba(255,255,255,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(45, 212, 191, 0.12), transparent 30%),
+        linear-gradient(180deg, #070b13 0%, #0b1220 45%, #0d1324 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 19, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .menu a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.2rem, 4vw, 4.2rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      max-width: 12ch;
+    }
+
+    .hero-copy p {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff9a3d);
+      color: #111;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 0.85rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .hero-card li {
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .grid-4 {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.2rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .shop-bar {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.4rem;
+    }
+
+    .pill {
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+    }
+
+    form {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.4rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4, 9, 18, 0.65);
+      color: #fff;
+      outline: none;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.2rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      padding: 1.6rem 0 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <img src="chimik-logo.jpg.png" alt="Chimik Solutions logo">
+        <div class="brand-text">
+          <strong>Chimik Solutions</strong>
+          <span>CCTV • Access Control • Alarm Systems</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="#services">Services</a>
+        <a href="#shop">Shop</a>
+        <a href="#book">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Modern Security for Homes and Businesses.</h1>
+          <p>
+            Chimik Solutions delivers CCTV installations, access control, alarm systems,
+            and 24-hour monitoring with clean, reliable service and fast support.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book Appointment</a>
+            <a class="btn btn-secondary" href="#contact">Get Contact Info</a>
+          </div>
+          <div class="shop-bar">
+            <span class="pill">Fast Installation</span>
+            <span class="pill">Professional Setup</span>
+            <span class="pill">Security Monitoring</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>What we do</h3>
+          <ul>
+            <li>CCTV camera supply and installation</li>
+            <li>Biometric and card access control</li>
+            <li>Alarm systems for homes and offices</li>
+            <li>24-hour monitoring and support</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Services</h2>
+          <p>
+            A simple, modern layout helps people quickly see what Chimik Solutions offers.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <h3>CCTV Installs</h3>
+            <p>HD cameras, DVR/NVR setup, and mobile viewing for homes, shops, and offices.</p>
+          </div>
+          <div class="card">
+            <h3>Access Control</h3>
+            <p>Fingerprint, card, and door access systems for stronger entry management.</p>
+          </div>
+          <div class="card">
+            <h3>Alarm Systems</h3>
+            <p>Reliable alarm solutions that help detect unwanted entry and raise alerts fast.</p>
+          </div>
+          <div class="card">
+            <h3>24hr Monitoring</h3>
+            <p>Always-on monitoring support so clients feel secure day and night.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="container">
+        <div class="section-title">
+          <h2>Sell Online</h2>
+          <p>
+            This section makes the website look ready for online sales, even if payments are
+            handled later through WhatsApp, phone, or a full store setup.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card"><h3>CCTV Packages</h3><p>Starter, standard, and premium camera bundles.</p></div>
+          <div class="card"><h3>Access Devices</h3><p>Fingerprint readers, card systems, and lock kits.</p></div>
+          <div class="card"><h3>Alarm Kits</h3><p>Motion sensors, sirens, and full alarm packages.</p></div>
+          <div class="card"><h3>Monitoring Plans</h3><p>Monthly service plans for homes and businesses.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container">
+        <div class="section-title">
+          <h2>Book an Appointment</h2>
+          <p>
+            Let clients request a site visit, installation, or consultation directly from the page.
+          </p>
+        </div>
+
+        <form action="#" method="post">
+          <div class="form-grid">
+            <div>
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div>
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email">
+            </div>
+
+            <div>
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="">Choose a service</option>
+                <option value="cctv">CCTV Install</option>
+                <option value="access">Access Control</option>
+                <option value="alarm">Alarm System</option>
+                <option value="monitoring">24hr Monitoring</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+
+            <div>
+              <label for="time">Preferred Time</label>
+              <input type="time" id="time" name="time" required>
+            </div>
+
+            <div class="full">
+              <label for="message">Project Details</label>
+              <textarea id="message" name="message" placeholder="Tell us where the installation is needed and what you want done."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Booking Request</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>
+            You can contact us on 0772738970 or on our email address chimiksolutions@gmail.com. We are also located at 54 Drummond Chaplin Road, Milton Park, Harare
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Phone</h3>
+            <p>[0715250215,0772738970]</p>
+          </div>
+          <div class="contact-card">
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/263XXXXXXXXX">Chat on WhatsApp</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Email</h3>
+            <p>[chimiksolutions@gmail.com]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Chimik Solutions. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
